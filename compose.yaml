@@ -1,4 +1,4 @@
-# Maria or Joseph, one at a time, behind a single port. The Makefile runs this file; see README.md.
+# Maria or Joseph, one at a time, behind a single port. The Makefile runs this file; see DEV_DOC.md.
 name: cephas
 
 services:
