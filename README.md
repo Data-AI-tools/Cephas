@@ -14,7 +14,7 @@ Cephas installs the one you choose on your computer, with its AI model and every
 3. Download Cephas and open Maria:
 
    ```sh
-   git clone https://github.com/Data-AI-tools/Cephas.git && cd Cephas && make maria
+   git clone https://github.com/Data-AI-tools/Cephas.git && cd Cephas && make
    ```
 
    For Joseph, end the line with `make joseph`.
