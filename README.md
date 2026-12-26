@@ -1,6 +1,6 @@
 # Cephas
 
-The entry door for [Maria](https://github.com/My-sidequests/Maria), [Joseph](https://github.com/My-sidequests/Joseph) and the whole suite.
+The entry door for [Maria](https://github.com/Data-AI-tools/Maria), [Joseph](https://github.com/Data-AI-tools/Joseph) and the whole suite.
 
 - **Maria** draws conclusions from your data.
 - **Joseph** cleans your data and adds to it.
@@ -14,7 +14,7 @@ Cephas installs the one you choose on your computer, with its AI model and every
 3. Download Cephas and open Maria:
 
    ```sh
-   git clone https://github.com/My-sidequests/Cephas.git && cd Cephas && make maria
+   git clone https://github.com/Data-AI-tools/Cephas.git && cd Cephas && make maria
    ```
 
    For Joseph, end the line with `make joseph`.

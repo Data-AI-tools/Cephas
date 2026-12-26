@@ -11,12 +11,12 @@ RUN sh /hesychia/bootstrap/build.sh && mv /hesychia/bootstrap/hsy /usr/local/bin
 # --- the programs
 FROM hesychia AS maria-build
 ARG MARIA_REF=main
-ADD https://github.com/My-sidequests/Maria.git#${MARIA_REF} /maria
+ADD https://github.com/Data-AI-tools/Maria.git#${MARIA_REF} /maria
 RUN cd /maria && hsy build
 
 FROM hesychia AS joseph-build
 ARG JOSEPH_REF=main
-ADD https://github.com/My-sidequests/Joseph.git#${JOSEPH_REF} /joseph
+ADD https://github.com/Data-AI-tools/Joseph.git#${JOSEPH_REF} /joseph
 RUN cd /joseph && hsy build
 
 FROM hesychia AS ai-build
