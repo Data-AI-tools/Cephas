@@ -8,16 +8,15 @@ ARG HESYCHIA_REF=main
 ADD https://github.com/The-Hesychia-language/Hesychia.git#${HESYCHIA_REF} /hesychia
 RUN sh /hesychia/bootstrap/build.sh && mv /hesychia/bootstrap/hsy /usr/local/bin/hsy
 
-# --- the programs; Maria's and Joseph's repositories are private: GitHub's token reaches the
-# --- download as a build secret, GIT_AUTH_TOKEN, and is never written in an image
+# --- the programs
 FROM hesychia AS maria-build
 ARG MARIA_REF=main
-ADD https://github.com/My-sidequests/Maria.git#${MARIA_REF} /maria
+ADD https://github.com/Data-AI-tools/Maria.git#${MARIA_REF} /maria
 RUN cd /maria && hsy build
 
 FROM hesychia AS joseph-build
 ARG JOSEPH_REF=main
-ADD https://github.com/My-sidequests/Joseph.git#${JOSEPH_REF} /joseph
+ADD https://github.com/Data-AI-tools/Joseph.git#${JOSEPH_REF} /joseph
 RUN cd /joseph && hsy build
 
 FROM hesychia AS ai-build

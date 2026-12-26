@@ -8,8 +8,6 @@ Cephas runs everything in containers, under Alpine: the tool you choose, its loc
 
 The first `make maria` or `make joseph` downloads and builds Hesychia and the tool. Qwen3 4B is then downloaded too (2.5 GB). A download that stops goes on where it was.
 
-The repositories of Maria and Joseph are private. Cephas reads them with `GITHUB_TOKEN` if it is set, else with the GitHub account already set up on your computer, from `gh` or from git, and tells you what to do if it finds none. The token is only used to download, and is not kept in the images.
-
 ## All the commands
 
 | Command | What it does |
