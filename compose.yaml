@@ -13,7 +13,6 @@ services:
         HESYCHIA_REF: ${HESYCHIA_REF:-main}
         MARIA_REF: ${MARIA_REF:-main}
         JOSEPH_REF: ${JOSEPH_REF:-main}
-      secrets: [GIT_AUTH_TOKEN]
     # The port of the page, so that the address each tool gives is the one that works.
     command: ["--port", "${PORT:-8080}"]
     environment:
@@ -71,7 +70,3 @@ volumes:
   maria:
   joseph:
   model:
-
-secrets:
-  GIT_AUTH_TOKEN:
-    environment: GITHUB_TOKEN

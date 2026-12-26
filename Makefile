@@ -7,8 +7,8 @@ PAGE = http://127.0.0.1:$(PORT)/
 BACKUP := backups/$(shell date +%Y-%m-%d-%H%M%S).tar
 # Runs a command next to the datasets, without starting anything else.
 DATA = $(COMPOSE) run --rm --no-deps -T data
-# Builds the images of one tool, with the token that reads the private repositories.
-BUILD = GITHUB_TOKEN=$$(sh token.sh) && export GITHUB_TOKEN && APP=$(1) $(COMPOSE) build
+# Builds the images of one tool.
+BUILD = APP=$(1) $(COMPOSE) build
 export PORT
 
 .DEFAULT_GOAL := help
@@ -64,7 +64,7 @@ docker:
 
 # Builds a tool the first time, starts it, and opens its page once it answers.
 define start
-docker image inspect cephas-$(1) cephas-ai cephas-data cephas-nginx > /dev/null 2>&1 || { $(call BUILD,$(1)); } || exit 1; \
+docker image inspect cephas-$(1) cephas-ai cephas-data cephas-nginx > /dev/null 2>&1 || $(call BUILD,$(1)) || exit 1; \
 APP=$(1) $(COMPOSE) up -d || exit 1; \
 curl -fs -o /dev/null --noproxy '*' --retry 30 --retry-delay 1 --retry-all-errors $(PAGE) || { echo "The page does not answer: see make logs."; exit 1; }; \
 echo "Open $(PAGE)"; \
