@@ -1,9 +1,9 @@
 # Maria, Joseph and the program that holds their model, built from their sources and run under Alpine.
 # compose.yaml picks one target of this file for each container; the Makefile runs it all.
 
-# --- the tools: a C compiler, OpenSSL, and Hesychia built from its sources
+# --- the tools: a C compiler, OpenSSL and zlib, and Hesychia built from its sources
 FROM alpine:3.25 AS hesychia
-RUN apk add --no-cache gcc musl-dev openssl-dev
+RUN apk add --no-cache gcc musl-dev openssl-dev zlib-dev
 ARG HESYCHIA_REF=main
 ADD https://github.com/The-Hesychia-language/Hesychia.git#${HESYCHIA_REF} /hesychia
 RUN sh /hesychia/bootstrap/build.sh && mv /hesychia/bootstrap/hsy /usr/local/bin/hsy
@@ -35,7 +35,7 @@ ENV MARIA_HOME=/data MARIA_LISTEN=0.0.0.0
 ENTRYPOINT ["maria", "--no-browser"]
 
 FROM base AS joseph
-RUN apk add --no-cache libssl3 ca-certificates
+RUN apk add --no-cache libssl3 zlib ca-certificates
 COPY --from=joseph-build /joseph/target/release/joseph /usr/local/bin/
 USER keeper
 ENV JOSEPH_HOME=/data JOSEPH_LISTEN=0.0.0.0

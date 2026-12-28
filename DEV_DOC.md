@@ -56,7 +56,7 @@ One tool runs at a time. What each one saved stays when you change.
 | `nginx` | The single door, on this computer only |
 
 - `Makefile` gives the commands, and `compose.yaml` describes the containers.
-- `Dockerfile` builds Hesychia from its sources on Alpine, then each program. What runs only holds Alpine, one program and, for Joseph, OpenSSL.
+- `Dockerfile` builds Hesychia from its sources on Alpine, then each program. What runs only holds Alpine, one program and, for Joseph, OpenSSL and zlib.
 - `nginx/` holds the settings of the door, and the page shown while a tool starts.
 - `ai/` is a small Hesychia program that holds the model. It is told what to sort and answers with one word among a few. Each question starts afresh from the rules of the tool that asks, kept apart for each, so nothing passes from Joseph to Maria.
 
