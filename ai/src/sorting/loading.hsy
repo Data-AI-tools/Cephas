@@ -7,8 +7,8 @@ from serving.office import Office
 from serving.opening import say_now
 from time import sleep
 
-# How much text the model can keep in view, in pieces of words.
-comptime VIEW: size = 1024
+# How much text the model can keep in view, in pieces of words: Paul's instructions, a division and what it writes.
+comptime VIEW: size = 2048
 # How often the file of the model is looked for, in seconds.
 comptime PULSE: f64 = 1.0
 

@@ -4,7 +4,7 @@ from common.problem import Problem
 from serving.errand import Errand
 
 # Gets a way of sorting, the file of the model and a folder, gives the place there of what the model has read of the rules.
-# Needed apart for Maria and for Joseph, so that neither ever gets what the other had read.
+# Needed apart for each tool, so that none ever gets what another had read.
 manual fn readings_of(errand: &Errand, path: &str, folder: &str) -> str raises Problem:
     if not is_plain(&errand.owner) or not is_plain(&errand.name):
         raise Problem(message="The name of a tool or of a way of sorting only takes small letters.")
