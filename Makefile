@@ -13,7 +13,7 @@ BUILD = APP=$(1) $(COMPOSE) build
 export PORT
 
 .DEFAULT_GOAL := help
-.PHONY: help maria joseph paul stop update status logs backup restore check docker
+.PHONY: help maria joseph paul john stop update status logs backup restore check docker
 
 help: ## Show this list
 	@awk -F ':.*## ' '/^[a-z]+:.*## / { printf "  make %-9s %s\n", $$1, $$2 }' Makefile
@@ -29,13 +29,16 @@ joseph: docker ## Open Joseph, in place of the tool that was running
 paul: docker ## Open Paul, in place of the tool that was running
 	@$(call start,paul)
 
+john: docker ## Open John, in place of the tool that was running
+	@$(call start,john)
+
 stop: docker ## Stop everything; your data and the model stay
 	@$(COMPOSE) down
 
-update: docker ## Download and build the latest Hesychia, Maria, Joseph and Paul
-	@$(call BUILD,maria) && APP=joseph $(COMPOSE) build app && APP=paul $(COMPOSE) build app
+update: docker ## Download and build the latest Hesychia, Maria, Joseph, Paul and John
+	@$(call BUILD,maria) && APP=joseph $(COMPOSE) build app && APP=paul $(COMPOSE) build app && APP=john $(COMPOSE) build app
 	@tool=$$($(COMPOSE) ps app --format '{{.Names}}'); \
-	if [ -n "$$tool" ]; then APP=$$tool $(COMPOSE) up -d; else echo "Up to date. Next: make maria, make joseph or make paul."; fi
+	if [ -n "$$tool" ]; then APP=$$tool $(COMPOSE) up -d; else echo "Up to date. Next: make maria, make joseph, make paul or make john."; fi
 
 status: docker ## Show what is running, and whether the model is ready
 	@$(COMPOSE) ps
@@ -47,8 +50,8 @@ status: docker ## Show what is running, and whether the model is ready
 logs: docker ## Follow the messages, such as the download of the model (Ctrl-C to leave)
 	@$(COMPOSE) logs -f --tail 50
 
-backup: docker ## Save the data of the three tools in backups/
-	@umask 077 && mkdir -p backups && $(DATA) tar -C /datasets -cf - maria joseph paul > $(BACKUP).part \
+backup: docker ## Save the data of the four tools in backups/
+	@umask 077 && mkdir -p backups && $(DATA) tar -C /datasets -cf - maria joseph paul john > $(BACKUP).part \
 		&& mv $(BACKUP).part $(BACKUP) && echo "Saved in $(BACKUP). It holds Joseph's keys too: keep it for yourself."
 
 restore: docker ## Put a backup back: make restore FROM=backups/name.tar
@@ -58,7 +61,7 @@ restore: docker ## Put a backup back: make restore FROM=backups/name.tar
 	@$(MAKE) --no-print-directory backup
 	@$(COMPOSE) down
 	@$(DATA) tar -C /datasets -xf - < "$(FROM)"
-	@echo "$(FROM) is back. Next: make maria, make joseph or make paul."
+	@echo "$(FROM) is back. Next: make maria, make joseph, make paul or make john."
 
 check: ## Test the program that holds the model, for people who change it
 	@bash ai/tests/service.sh "$(MARIA)"
