@@ -1,8 +1,8 @@
-# Maria, Joseph or Paul, one at a time, behind a single port. The Makefile runs this file; see DEV_DOC.md.
+# Maria, Joseph, Paul or John, one at a time, behind a single port. The Makefile runs this file; see DEV_DOC.md.
 name: cephas
 
 services:
-  # The tool that runs: APP=maria, APP=joseph or APP=paul. There is one place for all, so they never run together.
+  # The tool that runs: APP=maria, APP=joseph, APP=paul or APP=john. There is one place for all, so they never run together.
   app:
     container_name: ${APP:-maria}
     image: cephas-${APP:-maria}
@@ -14,12 +14,14 @@ services:
         MARIA_REF: ${MARIA_REF:-main}
         JOSEPH_REF: ${JOSEPH_REF:-main}
         PAUL_REF: ${PAUL_REF:-}
+        JOHN_REF: ${JOHN_REF:-main}
     # The port of the page, so that the address each tool gives is the one that works.
     command: ["--port", "${PORT:-8080}"]
     environment:
       MARIA_AI: http://ai:4949
       JOSEPH_AI: http://ai:4949
       PAUL_AI: http://ai:4949
+      JOHN_AI: http://ai:4949
     volumes:
       - ${APP:-maria}:/data
     depends_on:
@@ -45,7 +47,7 @@ services:
     init: true
     restart: unless-stopped
 
-  # The data of the three tools, in one place to look at, save and put back. Each tool only sees its own.
+  # The data of the four tools, in one place to look at, save and put back. Each tool only sees its own.
   data:
     build:
       context: .
@@ -54,6 +56,7 @@ services:
       - maria:/datasets/maria
       - joseph:/datasets/joseph
       - paul:/datasets/paul
+      - john:/datasets/john
     init: true
     restart: unless-stopped
 
@@ -73,4 +76,5 @@ volumes:
   maria:
   joseph:
   paul:
+  john:
   model:
