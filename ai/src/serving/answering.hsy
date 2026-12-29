@@ -7,6 +7,7 @@ from common.problem import Problem
 from serving.errand import Errand, Finding
 from serving.office import Office
 from sorting.sorting import read_rules, sort_text
+from writing.writing import write_text
 
 # Gets a request, sends whether the model is ready, what it found, or a refusal.
 # Needed for everything the tools ask.
@@ -14,19 +15,19 @@ manual fn answer(conn: &File, request: &Request, office: &Office) raises IoError
     const asked: str = f"{request.verb} {request.path}"
     if asked == "GET /health":
         check send(conn, Status.Ok, &state_of(office))
-    elif asked == "POST /read" or asked == "POST /sort":
+    elif asked == "POST /read" or asked == "POST /sort" or asked == "POST /write":
         check send_finding(conn, request, office)
     else:
         check send(conn, Status.NotFound, &Finding(ready=False, problem="Nothing here."))
 
-# Gets a request about a way of sorting, sends what came of it.
+# Gets a request about some instructions, sends what came of it.
 # Needed so that a problem is told like any other answer.
 priv manual fn send_finding(conn: &File, request: &Request, office: &Office) raises IoError:
     mut found: Finding = state_of(office)
     try:
         const errand: Errand = check json.parse[Errand](&str.from_any_bytes(&request.body))
         if found.ready:
-            found.position = check found_for(&errand, request.path == "/read", office)
+            check fill(&mut found, &errand, &request.path, office)
     except JsonError as e:
         check send(conn, Status.BadRequest, &Finding(ready=False, problem=e.reason.copy()))
         return
@@ -34,16 +35,18 @@ priv manual fn send_finding(conn: &File, request: &Request, office: &Office) rai
         found.problem = e.message.copy()
     check send(conn, Status.Ok, &found)
 
-# Gets what is asked, has the rules read or the text sorted, gives the position of the word chosen.
+# Gets what is asked, has the instructions read, the text sorted or an answer written, adds what came of it.
 # Needed one at a time, as the model takes the whole processor.
-priv manual fn found_for(errand: &Errand, only_read: bool, office: &Office) -> size raises Problem:
+priv manual fn fill(found: &mut Finding, errand: &Errand, task: &str, office: &Office) raises Problem:
     with office.shelf as shelf:
         if shelf.model is None:
             raise Problem(message="The model is still getting ready. Try again in a moment.")
-        if only_read:
+        if task == "/read":
             check read_rules(&shelf.model, errand, &office.path, &office.readings)
-            return 0
-        return check sort_text(&shelf.model, errand, &office.path, &office.readings)
+        elif task == "/write":
+            found.written = check write_text(&shelf.model, errand, &office.path, &office.readings)
+        else:
+            found.position = check sort_text(&shelf.model, errand, &office.path, &office.readings)
 
 # Tells whether the model is loaded, or why it cannot be.
 # Needed at any moment, even while the model works.

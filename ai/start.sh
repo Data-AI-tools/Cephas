@@ -28,4 +28,4 @@ get_model() {
 }
 
 [ -f "$MODEL" ] || get_model &
-exec ai "$MODEL" /data/readings --listen 0.0.0.0
+LD_PRELOAD=/usr/lib/libmimalloc.so.3 exec ai "$MODEL" /data/readings --listen 0.0.0.0

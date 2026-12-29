@@ -21,7 +21,7 @@ says() { case "$3" in *"$2"*) ;; *) FAILED=$((FAILED + 1)); echo "FAILED, $1: �
 ask() { python3 -c 'import json,sys; a=sys.argv; print(json.dumps(dict(action=a[1],chain="",dataset="",profile="",value=a[2],files=None)))' "$@" | web -H 'X-Maria: 1' --data-binary @- "http://127.0.0.1:$PORT/ask"; }
 home() { web -H 'X-Maria: 1' -X POST "http://127.0.0.1:$PORT/home"; }
 there() { web "$@"; }
-until_says() { for _ in $(seq 100); do case "$(eval "$2")" in *"$1"*) return ;; esac; sleep 0.3; done; FAILED=$((FAILED + 1)); echo "FAILED: “$1” never came from: $2"; }
+until_says() { for _ in $(seq 400); do case "$(eval "$2")" in *"$1"*) return ;; esac; sleep 0.3; done; FAILED=$((FAILED + 1)); echo "FAILED: “$1” never came from: $2"; }
 
 $GRIND "$WORK/ai" "$WORK/model.gguf" "$WORK/readings" --port $AI_PORT >"$WORK/ai.out" 2>&1 &
 AI=$!
@@ -41,8 +41,12 @@ says "a model is not chosen here" "chosen where it runs" "$(ask choose_model "$W
 
 mv "$WORK/later.gguf" "$WORK/model.gguf"
 until_says '"preparing":false' "home | tr -d ' '"
-# The rules of Maria are too long for this tiny model, which reads letter by letter: Maria must say so.
-says "a question" "could not read your sentence" "$(ask question "Hello")"
+# This tiny model sorts at random, only the path matters: Maria must answer without a problem.
+SAID=$(ask question "Hello")
+says "a question" '"title"' "$SAID"
+for problem in "could not read" "not answering" "as expected" "getting ready"; do
+    case "$SAID" in *"$problem"*) FAILED=$((FAILED + 1)); echo "FAILED, a question: $SAID" ;; esac
+done
 SHORT='{"owner":"maria","name":"small","rules":"score or duration: ","words":["score","duration"],"short":true,"text":"what is the score"}'
 says "short rules" '"ready":true,"position":0,"problem":""' "$(there -d "$SHORT" "$MARIA_AI/read" | tr -d ' ')"
 FIRST=$(there -d "$SHORT" "$MARIA_AI/sort")

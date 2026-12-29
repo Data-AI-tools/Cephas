@@ -1,4 +1,5 @@
-# What a tool asks: for whom, the way of sorting, and the text to sort.
+# What a tool asks: for whom, the instructions and the text. The model answers with one of the words, or goes on
+# writing after the first one, for so many pieces of words and more or less freely.
 manual struct Errand:
     owner: str
     name: str
@@ -6,9 +7,14 @@ manual struct Errand:
     words: vector[str]
     short: bool
     text: str
+    first: str = ""
+    most: size = 0
+    freedom: f32 = 0.0
 
-# What it gets: whether the model is ready, the position of the word chosen, and what went wrong if something did.
+# What it gets: whether the model is ready, the position of the word chosen or what was written,
+# and what went wrong if something did.
 manual struct Finding:
     ready: bool
     position: size = 0
     problem: str = ""
+    written: str = ""
