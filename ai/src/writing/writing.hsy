@@ -9,7 +9,7 @@ from sorting.wording import halves_of
 from thread import atomic
 
 # Gets instructions, a text, and how the answer starts, gives what the model writes after that.
-# Needed because Paul, John and Matthew have the model write; each text starts afresh from the instructions, read only once.
+# Needed because Paul, John, Matthew and Judas have the model write; each text starts afresh from the instructions, read only once.
 manual fn write_text(model: &Model, errand: &Errand, path: &str, folder: &str) -> str raises Problem:
     try:
         const (before, after): (str, str) = check halves_of(model, errand)
