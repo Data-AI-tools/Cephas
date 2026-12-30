@@ -1,4 +1,4 @@
-# Maria, Joseph, Paul, John, Matthew and the program that holds their model, built from their sources and run under Alpine.
+# Maria, Joseph, Paul, John, Matthew, Judas and the program that holds their model, built from their sources and run under Alpine.
 # compose.yaml picks one target of this file for each container; the Makefile runs it all.
 
 # --- the tools: a C compiler, OpenSSL and zlib, and Hesychia built from its sources
@@ -34,6 +34,11 @@ FROM hesychia AS matthew-build
 ARG MATTHEW_REF=main
 ADD https://github.com/Data-AI-tools/Matthew.git#${MATTHEW_REF} /matthew
 RUN cd /matthew && hsy build
+
+FROM hesychia AS judas-build
+ARG JUDAS_REF=main
+ADD https://github.com/Data-AI-tools/Judas.git#${JUDAS_REF} /judas
+RUN cd /judas && hsy build
 
 FROM hesychia AS ai-build
 COPY ai/hesychia.toml /ai/
@@ -75,6 +80,12 @@ USER keeper
 ENV MATTHEW_HOME=/data MATTHEW_LISTEN=0.0.0.0
 ENTRYPOINT ["matthew", "--no-browser"]
 
+FROM base AS judas
+COPY --from=judas-build /judas/target/release/judas /usr/local/bin/
+USER keeper
+ENV JUDAS_HOME=/data JUDAS_LISTEN=0.0.0.0
+ENTRYPOINT ["judas", "--no-browser"]
+
 FROM base AS ai
 # mimalloc: Alpine's own way of handing out memory makes the model two to three times slower.
 RUN apk add --no-cache curl mimalloc3
@@ -86,7 +97,7 @@ HEALTHCHECK --interval=5s --timeout=3s --start-period=10s CMD curl -fs http://12
 
 # --- the data of the tools: no program, only the folders, with their owner
 FROM base AS data
-RUN install -d -o keeper -m 700 /datasets/maria /datasets/joseph /datasets/paul /datasets/john /datasets/matthew
+RUN install -d -o keeper -m 700 /datasets/maria /datasets/joseph /datasets/paul /datasets/john /datasets/matthew /datasets/judas
 USER keeper
 CMD ["sleep", "infinity"]
 

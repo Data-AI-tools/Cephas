@@ -4,7 +4,7 @@ from io import print, stderr
 from common.problem import Problem
 from serving.opening import run
 
-# Holds the local model, and sorts or writes for Maria, Joseph, Paul, John or Matthew.
+# Holds the local model, and sorts or writes for Maria, Joseph, Paul, John, Matthew or Judas.
 manual struct Settings:
     # The file of the model; it can arrive later
     model: str
