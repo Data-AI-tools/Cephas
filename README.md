@@ -5,7 +5,7 @@ The entry door for [Maria](https://github.com/Data-AI-tools/Maria), [Joseph](htt
 - **Maria** draws conclusions from your data.
 - **Joseph** cleans your data and adds to it.
 - **Paul** takes a concept apart, down to its first principles.
-- **John** turns what you believe about people into gods, and tells you the future as a story.
+- **John** gives a vision of a possible future, turning what you understand about the world into archetypal figures that will impact it.
 - **Matthew** talks with you about your life, and remembers what matters.
 - **Judas** helps you set up a project, tells you how realistic it is, and gives you the next step.
 
